@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>He Liu - Code Portfolio & Resume</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --bg: #0d1117;
+    --card: #161b22;
+    --card-hover: #1c2129;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-dim: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --red: #f85149;
+    --orange: #d29922;
+    --purple: #bc8cff;
+    --pink: #f778ba;
+    --cyan: #79c0ff;
+    --redhat: #ee0000;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+    position: relative;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--redhat), var(--accent));
+    border-radius: 2px;
+  }
+  .header h1 {
+    font-size: 2.8em;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--text) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .header .subtitle {
+    font-size: 1.1em;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+  }
+  .header .contact {
+    font-size: 0.9em;
+    color: var(--text-dim);
+  }
+  .header .contact a { color: var(--accent); text-decoration: none; }
+  .header .contact a:hover { text-decoration: underline; }
+  .badges {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    background: var(--card);
+  }
+  .badge .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: 40px;
+  }
+  .section-title {
+    font-size: 1.4em;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .icon { font-size: 1.2em; }
+
+  /* Stats Grid */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+  .stat-card:hover { border-color: var(--accent); }
+  .stat-card .number {
+    font-size: 2.4em;
+    font-weight: 800;
+    font-family: 'JetBrains Mono', monospace;
+    background: linear-gradient(135deg, var(--green), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .stat-card .label {
+    font-size: 0.85em;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 8px;
+  }
+  th, td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9em;
+  }
+  th {
+    background: var(--card);
+    color: var(--text-dim);
+    font-weight: 600;
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: sticky;
+    top: 0;
+  }
+  tr:hover td { background: var(--card-hover); }
+  td { font-family: 'JetBrains Mono', monospace; font-size: 0.85em; }
+  td.text-cell { font-family: 'Inter', sans-serif; }
+
+  .table-wrapper {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .table-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .table-header .count {
+    font-size: 0.8em;
+    color: var(--text-dim);
+    background: var(--bg);
+    padding: 2px 10px;
+    border-radius: 10px;
+  }
+
+  /* Bar Chart */
+  .bar-chart { margin: 16px 0; }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 12px;
+  }
+  .bar-label {
+    width: 100px;
+    font-size: 0.85em;
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-dim);
+  }
+  .bar-track {
+    flex: 1;
+    height: 24px;
+    background: var(--bg);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    font-size: 0.75em;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--bg);
+    min-width: fit-content;
+    transition: width 1s ease;
+  }
+  .bar-value {
+    font-size: 0.85em;
+    font-family: 'JetBrains Mono', monospace;
+    width: 80px;
+    color: var(--text-dim);
+  }
+
+  /* Language dots */
+  .lang-go { background: #00ADD8; }
+  .lang-yaml { background: var(--orange); }
+  .lang-shell { background: var(--green); }
+  .lang-python { background: #3572A5; }
+  .lang-json { background: var(--purple); }
+  .lang-md { background: var(--text-dim); }
+  .dot-go { background: #00ADD8; }
+  .dot-yaml { background: var(--orange); }
+  .dot-shell { background: var(--green); }
+  .dot-python { background: #3572A5; }
+  .dot-ts { background: #3178c6; }
+
+  /* Contribution Heatmap */
+  .heatmap-container {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  .year-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 6px;
+    gap: 8px;
+  }
+  .year-label {
+    width: 50px;
+    font-size: 0.85em;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-dim);
+    text-align: right;
+  }
+  .year-bar-track {
+    flex: 1;
+    height: 28px;
+    background: var(--bg);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+  .year-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0e4429, #006d32, #26a641, #39d353);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px;
+    font-size: 0.75em;
+    font-weight: 600;
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .year-count {
+    width: 70px;
+    font-size: 0.85em;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-dim);
+  }
+
+  /* Tech Stack */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .tech-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .tech-card h4 {
+    font-size: 0.95em;
+    margin-bottom: 12px;
+    color: var(--accent);
+  }
+  .tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tech-tag {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.78em;
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 24px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 32px;
+    padding-left: 20px;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -29px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+  .timeline-item.redhat::before { background: var(--redhat); }
+  .timeline-date {
+    font-size: 0.8em;
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 4px;
+  }
+  .timeline-title {
+    font-size: 1.05em;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .timeline-company {
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .timeline-desc {
+    font-size: 0.88em;
+    color: var(--text-dim);
+    margin-top: 6px;
+    line-height: 1.7;
+  }
+
+  /* Two column layout */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 768px) {
+    .two-col { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 32px 0 16px;
+    color: var(--text-dim);
+    font-size: 0.8em;
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+  }
+
+  /* Highlight */
+  .highlight { color: var(--accent); }
+  .highlight-green { color: var(--green); }
+  .highlight-red { color: var(--redhat); }
+
+  /* Repo link style */
+  .repo-name {
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+  }
+
+  /* Stacked bar */
+  .stacked-bar {
+    display: flex;
+    height: 32px;
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 8px 0;
+  }
+  .stacked-bar .seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72em;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    color: #fff;
+    min-width: 36px;
+    transition: width 0.6s ease;
+  }
+  .stacked-bar .seg.authored { background: var(--green); }
+  .stacked-bar .seg.reviewed { background: var(--accent); }
+  .stacked-bar .seg.involved { background: var(--purple); }
+  .stacked-legend {
+    display: flex;
+    gap: 20px;
+    margin-top: 6px;
+    font-size: 0.8em;
+    color: var(--text-dim);
+  }
+  .stacked-legend span::before {
+    content: '';
+    display: inline-block;
+    width: 10px; height: 10px;
+    border-radius: 3px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .stacked-legend .l-authored::before { background: var(--green); }
+  .stacked-legend .l-reviewed::before { background: var(--accent); }
+  .stacked-legend .l-involved::before { background: var(--purple); }
+
+  /* PR list */
+  .pr-list { list-style: none; padding: 0; }
+  .pr-list li {
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85em;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .pr-list li:last-child { border-bottom: none; }
+  .pr-num {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-dim);
+    font-size: 0.85em;
+    white-space: nowrap;
+  }
+  .pr-title-text { color: var(--text); flex: 1; }
+  .pr-date {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-dim);
+    font-size: 0.8em;
+    white-space: nowrap;
+  }
+  .pr-badge {
+    font-size: 0.7em;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .pr-badge.merged { background: rgba(163,113,247,0.2); color: var(--purple); }
+  .pr-badge.open { background: rgba(63,185,80,0.2); color: var(--green); }
+  .pr-badge.closed { background: rgba(248,81,73,0.15); color: var(--red); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>He Liu / 刘贺</h1>
+    <div class="subtitle">Principal Software Quality Engineer @ <span class="highlight-red">Red Hat</span></div>
+    <div class="contact">
+      Beijing, China &nbsp;|&nbsp; 13426076500 &nbsp;|&nbsp;
+      <a href="mailto:herrylh@163.com">herrylh@163.com</a> &nbsp;|&nbsp;
+      <a href="https://github.com/heliubj18">github.com/heliubj18</a>
+    </div>
+    <div class="badges">
+      <span class="badge"><span class="dot" style="background:var(--redhat)"></span> Red Hat 2021-Present</span>
+      <span class="badge"><span class="dot dot-go"></span> Go</span>
+      <span class="badge"><span class="dot dot-shell"></span> Shell</span>
+      <span class="badge"><span class="dot dot-python"></span> Python</span>
+      <span class="badge"><span class="dot dot-ts"></span> TypeScript</span>
+      <span class="badge"><span class="dot dot-yaml"></span> YAML/CI</span>
+    </div>
+  </div>
+
+  <!-- Overview Stats -->
+  <div class="section">
+    <div class="section-title"><span class="icon">&#9889;</span> Overview</div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="number">897</div>
+        <div class="label">Total Commits</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">530K+</div>
+        <div class="label">Lines of Code</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">23</div>
+        <div class="label">GitHub Repositories</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">189</div>
+        <div class="label">PRs Authored</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">62</div>
+        <div class="label">PRs Reviewed</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">641</div>
+        <div class="label">PRs Involved</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">15+</div>
+        <div class="label">OpenShift Projects</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">6</div>
+        <div class="label">Platforms Covered</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contribution Timeline -->
+  <div class="section">
+    <div class="section-title"><span class="icon">&#128200;</span> Contribution Timeline (Red Hat Era)</div>
+    <div class="heatmap-container">
+      <div class="year-row">
+        <span class="year-label">2021</span>
+        <div class="year-bar-track">
+          <div class="year-bar-fill" style="width: 8.9%">25</div>
+        </div>
+        <span class="year-count">25 commits</span>
+      </div>
+      <div class="year-row">
+        <span class="year-label">2022</span>
+        <div class="year-bar-track">
+          <div class="year-bar-fill" style="width: 41.8%">118</div>
+        </div>
+        <span class="year-count">118 commits</span>
+      </div>
+      <div class="year-row">
+        <span class="year-label">2023</span>
+        <div class="year-bar-track">
+          <div class="year-bar-fill" style="width: 100%">282</div>
+        </div>
+        <span class="year-count">282 commits</span>
+      </div>
+      <div class="year-row">
+        <span class="year-label">2024</span>
+        <div class="year-bar-track">
+          <div class="year-bar-fill" style="width: 73%">206</div>
+        </div>
+        <span class="year-count">206 commits</span>
+      </div>
+      <div class="year-row">
+        <span class="year-label">2025</span>
+        <div class="year-bar-track">
+          <div class="year-bar-fill" style="width: 49.6%">140</div>
+        </div>
+        <span class="year-count">140 commits</span>
+      </div>
+      <div class="year-row">
+        <span class="year-label">2026</span>
+        <div class="year-bar-track">
+          <div class="year-bar-fill" style="width: 42.5%">120</div>
+        </div>
+        <span class="year-count">120 commits</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Code by Language -->
+  <div class="section">
+    <div class="section-title"><span class="icon">&#128187;</span> Lines of Code by Language</div>
+    <div class="heatmap-container">
+      <div class="bar-row">
+        <span class="bar-label">Go</span>
+        <div class="bar-track">
+          <div class="bar-fill lang-go" style="width: 85%">453,049</div>
+        </div>
+        <span class="bar-value">85.2%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">YAML/CI</span>
+        <div class="bar-track">
+          <div class="bar-fill lang-yaml" style="width: 12%">27,408</div>
+        </div>
+        <span class="bar-value">5.2%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Shell</span>
+        <div class="bar-track">
+          <div class="bar-fill lang-shell" style="width: 6%">13,385</div>
+        </div>
+        <span class="bar-value">2.5%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">JSON</span>
+        <div class="bar-track">
+          <div class="bar-fill" style="width: 5%; background: var(--purple);">12,012</div>
+        </div>
+        <span class="bar-value">2.3%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Markdown</span>
+        <div class="bar-track">
+          <div class="bar-fill" style="width: 3.5%; background: var(--text-dim);">7,923</div>
+        </div>
+        <span class="bar-value">1.5%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Python</span>
+        <div class="bar-track">
+          <div class="bar-fill" style="width: 2%; background: #3572A5;"></div>
+        </div>
+        <span class="bar-value">0.8%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Repository Contributions -->
+  <div class="section">
+    <div class="section-title"><span class="icon">&#128230;</span> Key Repository Contributions</div>
+
+    <div class="table-wrapper">
+      <div class="table-header">
+        <span>OpenShift Upstream Contributions</span>
+        <span class="count">GitHub Public</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Repository</th>
+            <th>Role</th>
+            <th>Commits</th>
+            <th>Lines (+/-)</th>
+            <th>Period</th>
+            <th>Language</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="repo-name">openshift/release</span></td>
+            <td class="text-cell">CI Pipeline Owner</td>
+            <td class="highlight-green">582</td>
+            <td>+44,380 / -19,807</td>
+            <td>2020 ~ 2026</td>
+            <td><span class="dot dot-yaml" style="width:8px;height:8px;display:inline-block;border-radius:50%;"></span> YAML/Shell</td>
+          </tr>
+          <tr>
+            <td><span class="repo-name">openshift/openshift-tests-private</span></td>
+            <td class="text-cell">Test Author</td>
+            <td class="highlight-green">236</td>
+            <td>+17,856 / -4,948</td>
+            <td>2021 ~ 2025</td>
+            <td><span class="dot dot-go" style="width:8px;height:8px;display:inline-block;border-radius:50%;"></span> Go/YAML</td>
+          </tr>
+          <tr>
+            <td><span class="repo-name">openshift/hypershift</span></td>
+            <td class="text-cell">QE Lead / Contributor</td>
+            <td class="highlight-green">22</td>
+            <td>+2,408 / -77</td>
+            <td>2021 ~ 2026</td>
+            <td><span class="dot dot-go" style="width:8px;height:8px;display:inline-block;border-radius:50%;"></span> Go</td>
+          </tr>
+          <tr>
+            <td><span class="repo-name">openshift/origin</span></td>
+            <td class="text-cell">Contributor</td>
+            <td class="highlight-green">8</td>
+            <td>+1,715 / -26</td>
+            <td>2015 ~ 2021</td>
+            <td><span class="dot dot-go" style="width:8px;height:8px;display:inline-block;border-radius:50%;"></span> Go</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrapper">
+      <div class="table-header">
+        <span>Internal & Personal Repositories</span>
+        <span class="count">GitLab / GitHub</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Repository</th>
+            <th>Description</th>
+            <th>Commits</th>
+            <th>Lines (+)</th>
+            <th>Language</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="repo-name">utils</span></td>
+            <td class="text-cell">QE automation toolkit & E2E test scripts</td>
+            <td class="highlight-green">32</td>
+            <td>+462,760</td>
+            <td><span class="dot dot-shell" style="width:8px;height:8px;display:inline-block;border-radius:50%;"></span> Shell/Go</td>
+          </tr>
+          <tr>
+            <td><span class="repo-name">ci-profiles</span></td>
+            <td class="text-cell">HyperShift CI environment profiles</td>
+            <td class="highlight-green">5</td>
+            <td>+334</td>
+            <td><span class="dot dot-yaml" style="width:8px;height:8px;display:inline-block;border-radius:50%;"></span> YAML</td>
+          </tr>
+          <tr>
+            <td><span class="repo-name">rosahcp</span></td>
+            <td class="text-cell">ROSA HyperShift test automation</td>
+            <td class="highlight-green">--</td>
+            <td>--</td>
+            <td><span class="dot dot-shell" style="width:8px;height:8px;display:inline-block;border-radius:50%;"></span> Shell</td>
+          </tr>
+          <tr>
+            <td><span class="repo-name">testseek</span></td>
+            <td class="text-cell">Test analysis & reporting tool</td>
+            <td class="highlight-green">--</td>
+            <td>--</td>
+            <td><span class="dot dot-go" style="width:8px;height:8px;display:inline-block;border-radius:50%;"></span> Go</td>
+          </tr>
+          <tr>
+            <td><span class="repo-name">gitops-deploy</span></td>
+            <td class="text-cell">GitOps deployment pipeline</td>
+            <td class="highlight-green">--</td>
+            <td>--</td>
+            <td><span class="dot dot-ts" style="width:8px;height:8px;display:inline-block;border-radius:50%;"></span> JavaScript</td>
+          </tr>
+          <tr>
+            <td><span class="repo-name">test-utils</span></td>
+            <td class="text-cell">Go test utility library</td>
+            <td class="highlight-green">3</td>
+            <td>--</td>
+            <td><span class="dot dot-go" style="width:8px;height:8px;display:inline-block;border-radius:50%;"></span> Go</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CI/CD Platform Coverage -->
+  <div class="section">
+    <div class="section-title"><span class="icon">&#9881;</span> HyperShift CI Platform Matrix</div>
+    <div class="table-wrapper">
+      <div class="table-header">
+        <span>Multi-Platform Test Coverage Designed & Maintained</span>
+        <span class="count">6 Platforms</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th>Infrastructure</th>
+            <th>Test Type</th>
+            <th>CI Jobs Owned</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>AWS</td>
+            <td class="text-cell">EC2, EBS, VPC, IAM, Route53</td>
+            <td class="text-cell">E2E, Conformance, Upgrade</td>
+            <td class="text-cell">openshift/release CI jobs</td>
+          </tr>
+          <tr>
+            <td>ROSA</td>
+            <td class="text-cell">Red Hat OpenShift on AWS (Managed)</td>
+            <td class="text-cell">E2E, Lifecycle, Day-2 Ops</td>
+            <td class="text-cell">openshift/release CI jobs</td>
+          </tr>
+          <tr>
+            <td>Azure</td>
+            <td class="text-cell">AKS, Azure VNet, Managed Identity</td>
+            <td class="text-cell">E2E, Conformance</td>
+            <td class="text-cell">openshift/release CI jobs</td>
+          </tr>
+          <tr>
+            <td>ARO-HCP</td>
+            <td class="text-cell">Azure Red Hat OpenShift (Hosted)</td>
+            <td class="text-cell">E2E, Integration</td>
+            <td class="text-cell">openshift/release CI jobs</td>
+          </tr>
+          <tr>
+            <td>Bare Metal</td>
+            <td class="text-cell">Metal3, Ironic, dev-scripts</td>
+            <td class="text-cell">E2E, Install</td>
+            <td class="text-cell">openshift/release CI jobs</td>
+          </tr>
+          <tr>
+            <td>KubeVirt</td>
+            <td class="text-cell">Nested Virtualization on K8s</td>
+            <td class="text-cell">E2E, Conformance</td>
+            <td class="text-cell">openshift/release CI jobs</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PR & Code Review Activity -->
+  <div class="section">
+    <div class="section-title"><span class="icon">&#128269;</span> Pull Request & Code Review Activity</div>
+
+    <!-- Overview stats cards -->
+    <div class="stats-grid" style="margin-bottom:24px;">
+      <div class="stat-card">
+        <div class="number">174</div>
+        <div class="label">PRs Authored (release)</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">58</div>
+        <div class="label">PRs Reviewed (release)</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">599</div>
+        <div class="label">PRs Involved (release)</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">15</div>
+        <div class="label">PRs Authored (hypershift)</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">42</div>
+        <div class="label">PRs Involved (hypershift)</div>
+      </div>
+    </div>
+
+    <!-- PR Activity by Year - openshift/release -->
+    <div class="table-wrapper">
+      <div class="table-header">
+        <span>openshift/release &mdash; PR Activity by Year</span>
+        <span class="count">Total: 174 authored, 58 reviewed, 599 involved</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>PRs Authored</th>
+            <th>PRs Reviewed</th>
+            <th>PRs Involved</th>
+            <th>Activity Breakdown</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2022</td>
+            <td class="highlight-green">4</td>
+            <td style="color:var(--accent);">15</td>
+            <td style="color:var(--purple);">44</td>
+            <td>
+              <div class="stacked-bar">
+                <div class="seg authored" style="width:6%" title="Authored: 4">4</div>
+                <div class="seg reviewed" style="width:24%" title="Reviewed: 15">15</div>
+                <div class="seg involved" style="width:70%" title="Involved: 44">44</div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>2023</td>
+            <td class="highlight-green">51</td>
+            <td style="color:var(--accent);">13</td>
+            <td style="color:var(--purple);">165</td>
+            <td>
+              <div class="stacked-bar">
+                <div class="seg authored" style="width:22%" title="Authored: 51">51</div>
+                <div class="seg reviewed" style="width:6%" title="Reviewed: 13">13</div>
+                <div class="seg involved" style="width:72%" title="Involved: 165">165</div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>2024</td>
+            <td class="highlight-green">53</td>
+            <td style="color:var(--accent);">12</td>
+            <td style="color:var(--purple);">200</td>
+            <td>
+              <div class="stacked-bar">
+                <div class="seg authored" style="width:20%" title="Authored: 53">53</div>
+                <div class="seg reviewed" style="width:5%" title="Reviewed: 12">12</div>
+                <div class="seg involved" style="width:75%" title="Involved: 200">200</div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>2025</td>
+            <td class="highlight-green">56</td>
+            <td style="color:var(--accent);">17</td>
+            <td style="color:var(--purple);">156</td>
+            <td>
+              <div class="stacked-bar">
+                <div class="seg authored" style="width:24%" title="Authored: 56">56</div>
+                <div class="seg reviewed" style="width:7%" title="Reviewed: 17">17</div>
+                <div class="seg involved" style="width:69%" title="Involved: 156">156</div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>2026</td>
+            <td class="highlight-green">10</td>
+            <td style="color:var(--accent);">1</td>
+            <td style="color:var(--purple);">34</td>
+            <td>
+              <div class="stacked-bar">
+                <div class="seg authored" style="width:22%" title="Authored: 10">10</div>
+                <div class="seg reviewed" style="width:2%" title="Reviewed: 1"></div>
+                <div class="seg involved" style="width:76%" title="Involved: 34">34</div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="padding:8px 20px;">
+        <div class="stacked-legend">
+          <span class="l-authored">Authored</span>
+          <span class="l-reviewed">Reviewed</span>
+          <span class="l-involved">Involved / Commented</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PR Activity - openshift/hypershift -->
+    <div class="table-wrapper">
+      <div class="table-header">
+        <span>openshift/hypershift &mdash; PR Activity by Year</span>
+        <span class="count">Total: 15 authored, 4 reviewed, 42 involved</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>PRs Authored</th>
+            <th>PRs Reviewed</th>
+            <th>PRs Involved</th>
+            <th>Activity Breakdown</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2022</td>
+            <td class="highlight-green">2</td>
+            <td style="color:var(--accent);">--</td>
+            <td style="color:var(--purple);">2</td>
+            <td>
+              <div class="stacked-bar">
+                <div class="seg authored" style="width:50%">2</div>
+                <div class="seg involved" style="width:50%">2</div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>2023</td>
+            <td class="highlight-green">1</td>
+            <td style="color:var(--accent);">--</td>
+            <td style="color:var(--purple);">1</td>
+            <td>
+              <div class="stacked-bar">
+                <div class="seg authored" style="width:50%">1</div>
+                <div class="seg involved" style="width:50%">1</div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>2024</td>
+            <td class="highlight-green">5</td>
+            <td style="color:var(--accent);">1</td>
+            <td style="color:var(--purple);">10</td>
+            <td>
+              <div class="stacked-bar">
+                <div class="seg authored" style="width:31%">5</div>
+                <div class="seg reviewed" style="width:6%"></div>
+                <div class="seg involved" style="width:63%">10</div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>2025</td>
+            <td class="highlight-green">6</td>
+            <td style="color:var(--accent);">3</td>
+            <td style="color:var(--purple);">17</td>
+            <td>
+              <div class="stacked-bar">
+                <div class="seg authored" style="width:23%">6</div>
+                <div class="seg reviewed" style="width:12%">3</div>
+                <div class="seg involved" style="width:65%">17</div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>2026</td>
+            <td class="highlight-green">1</td>
+            <td style="color:var(--accent);">--</td>
+            <td style="color:var(--purple);">12</td>
+            <td>
+              <div class="stacked-bar">
+                <div class="seg authored" style="width:8%"></div>
+                <div class="seg involved" style="width:92%">12</div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="padding:8px 20px;">
+        <div class="stacked-legend">
+          <span class="l-authored">Authored</span>
+          <span class="l-reviewed">Reviewed</span>
+          <span class="l-involved">Involved / Commented</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Authored PRs -->
+    <div class="two-col">
+      <div class="table-wrapper">
+        <div class="table-header">
+          <span>Recent PRs &mdash; openshift/release</span>
+          <span class="count">Authored</span>
+        </div>
+        <ul class="pr-list">
+          <li>
+            <span class="pr-num">#77225</span>
+            <span class="pr-title-text">[release-4.20] Test PR 7953: OCPBUGS-78474 custom kubeconfig deadlock fix</span>
+            <span class="pr-date">2026-04</span>
+          </li>
+          <li>
+            <span class="pr-num">#77040</span>
+            <span class="pr-title-text">Debug: Add wait step to Nutanix e2e workflow</span>
+            <span class="pr-date">2026-03</span>
+          </li>
+          <li>
+            <span class="pr-num">#76946</span>
+            <span class="pr-title-text">Add Nutanix HyperShift Agent-based workflow step registry</span>
+            <span class="pr-date">2026-03</span>
+          </li>
+          <li>
+            <span class="pr-num">#76067</span>
+            <span class="pr-title-text">[WIP] test OCPBUGS-78185</span>
+            <span class="pr-date">2026-03</span>
+          </li>
+          <li>
+            <span class="pr-num">#75521</span>
+            <span class="pr-title-text">[WIP] debug bm hcp with multiple provider</span>
+            <span class="pr-date">2026-03</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="table-wrapper">
+        <div class="table-header">
+          <span>Recent PRs &mdash; openshift/hypershift</span>
+          <span class="count">Authored</span>
+        </div>
+        <ul class="pr-list">
+          <li>
+            <span class="pr-num">#7541</span>
+            <span class="pr-title-text">OCPBUGS-73940: fix(bug): AWS failures on OCP 4.19 for shared role</span>
+            <span class="pr-badge merged">merged</span>
+            <span class="pr-date">2026-01</span>
+          </li>
+          <li>
+            <span class="pr-num">#7147</span>
+            <span class="pr-title-text">OCPBUGS-64576: fix(dump): Fix dump failure when EC2NodeClass not registered</span>
+            <span class="pr-badge merged">merged</span>
+            <span class="pr-date">2025-11</span>
+          </li>
+          <li>
+            <span class="pr-num">#7138</span>
+            <span class="pr-title-text">OCPBUGS-64609: fix(hcp-aws-create): remove the default imagestream</span>
+            <span class="pr-badge merged">merged</span>
+            <span class="pr-date">2025-10</span>
+          </li>
+          <li>
+            <span class="pr-num">#6754</span>
+            <span class="pr-title-text">NO-JIRA: fix(test): support external oidc settings on non-aws platform</span>
+            <span class="pr-badge merged">merged</span>
+            <span class="pr-date">2025-09</span>
+          </li>
+          <li>
+            <span class="pr-num">#6631</span>
+            <span class="pr-title-text">CNTRLPLANE-946: test(e2e): Add e2e test for ExternalOIDC feature set</span>
+            <span class="pr-badge merged">merged</span>
+            <span class="pr-date">2025-08</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Recent Reviews -->
+    <div class="two-col" style="margin-top:24px;">
+      <div class="table-wrapper">
+        <div class="table-header">
+          <span>Recent Code Reviews &mdash; openshift/release</span>
+          <span class="count">Reviewed</span>
+        </div>
+        <ul class="pr-list">
+          <li>
+            <span class="pr-num">#73939</span>
+            <span class="pr-title-text">CNTRLPLANE-1434: add arm self-managed job for azure</span>
+            <span class="pr-badge merged">merged</span>
+            <span class="pr-date">2026-01</span>
+          </li>
+          <li>
+            <span class="pr-num">#70213</span>
+            <span class="pr-title-text">CNTRLPLANE-1344: Add prow ci jobs for self managed azure hcp</span>
+            <span class="pr-badge merged">merged</span>
+            <span class="pr-date">2025-10</span>
+          </li>
+          <li>
+            <span class="pr-num">#68258</span>
+            <span class="pr-title-text">[CNTRLPLANE-1019] Customer global pull secret in ARO HCP</span>
+            <span class="pr-badge merged">merged</span>
+            <span class="pr-date">2025-08</span>
+          </li>
+          <li>
+            <span class="pr-num">#67562</span>
+            <span class="pr-title-text">Configure hypershift with empty client secret for ARO</span>
+            <span class="pr-badge merged">merged</span>
+            <span class="pr-date">2025-07</span>
+          </li>
+          <li>
+            <span class="pr-num">#65420</span>
+            <span class="pr-title-text">CNTRLPLANE-447: Add jobs for aws capacity reservation on hcp</span>
+            <span class="pr-badge merged">merged</span>
+            <span class="pr-date">2025-05</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="table-wrapper">
+        <div class="table-header">
+          <span>Recent Code Reviews &mdash; openshift/hypershift</span>
+          <span class="count">Reviewed</span>
+        </div>
+        <ul class="pr-list">
+          <li>
+            <span class="pr-num">#7711</span>
+            <span class="pr-title-text">OCPBUGS-76645: Make generated container names k8s compliant</span>
+            <span class="pr-badge merged">merged</span>
+            <span class="pr-date">2026-02</span>
+          </li>
+          <li>
+            <span class="pr-num">#7399</span>
+            <span class="pr-title-text">OCPBUGS-69447: feat(updates): enable CVO metrics access with RHOBS</span>
+            <span class="pr-badge merged">merged</span>
+            <span class="pr-date">2025-12</span>
+          </li>
+          <li>
+            <span class="pr-num">#7077</span>
+            <span class="pr-title-text">CNTRLPLANE-1137: Add e2e test for ARO HCP with Cilium Network Policies</span>
+            <span class="pr-badge merged">merged</span>
+            <span class="pr-date">2025-10</span>
+          </li>
+          <li>
+            <span class="pr-num">#5469</span>
+            <span class="pr-title-text">CNTRLPLANE-173: Assign known ARO roles for CP IDs for ARO HCP</span>
+            <span class="pr-badge merged">merged</span>
+            <span class="pr-date">2025-01</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tech Stack & GitHub Achievements -->
+  <div class="two-col">
+    <div class="section">
+      <div class="section-title"><span class="icon">&#128295;</span> Technology Stack</div>
+      <div class="tech-grid" style="grid-template-columns: 1fr;">
+        <div class="tech-card">
+          <h4>Languages</h4>
+          <div class="tech-tags">
+            <span class="tech-tag">Go</span>
+            <span class="tech-tag">C</span>
+            <span class="tech-tag">Shell/Bash</span>
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Assembly</span>
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">TypeScript</span>
+          </div>
+        </div>
+        <div class="tech-card">
+          <h4>Cloud & Kubernetes</h4>
+          <div class="tech-tags">
+            <span class="tech-tag">Kubernetes</span>
+            <span class="tech-tag">OpenShift</span>
+            <span class="tech-tag">HyperShift</span>
+            <span class="tech-tag">ROSA</span>
+            <span class="tech-tag">ARO-HCP</span>
+            <span class="tech-tag">Cluster API</span>
+            <span class="tech-tag">KubeVirt</span>
+            <span class="tech-tag">AWS</span>
+            <span class="tech-tag">Azure</span>
+          </div>
+        </div>
+        <div class="tech-card">
+          <h4>CI/CD & DevOps</h4>
+          <div class="tech-tags">
+            <span class="tech-tag">Prow</span>
+            <span class="tech-tag">OpenShift CI</span>
+            <span class="tech-tag">GitOps</span>
+            <span class="tech-tag">GitHub Actions</span>
+            <span class="tech-tag">Jenkins</span>
+          </div>
+        </div>
+        <div class="tech-card">
+          <h4>AI / LLM</h4>
+          <div class="tech-tags">
+            <span class="tech-tag">vLLM</span>
+            <span class="tech-tag">llama.cpp</span>
+            <span class="tech-tag">LoRA Fine-tuning</span>
+            <span class="tech-tag">AI Agent</span>
+            <span class="tech-tag">Claude Code</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="icon">&#127942;</span> GitHub Achievements</div>
+      <div class="tech-grid" style="grid-template-columns: 1fr;">
+        <div class="tech-card" style="text-align:center;">
+          <h4 style="margin-bottom:16px;">Pull Shark x3</h4>
+          <div style="font-size:2.5em;margin-bottom:8px;">&#129416;</div>
+          <div style="font-size:0.85em;color:var(--text-dim);">Significant upstream PR contributions<br>across OpenShift ecosystem</div>
+        </div>
+        <div class="tech-card" style="text-align:center;">
+          <h4 style="margin-bottom:16px;">Pair Extraordinaire x2</h4>
+          <div style="font-size:2.5em;margin-bottom:8px;">&#129309;</div>
+          <div style="font-size:0.85em;color:var(--text-dim);">Co-authored commits with team members<br>across multiple repositories</div>
+        </div>
+        <div class="tech-card">
+          <h4>Key Upstream Repos</h4>
+          <div class="tech-tags">
+            <span class="tech-tag">openshift/hypershift</span>
+            <span class="tech-tag">openshift/release</span>
+            <span class="tech-tag">openshift/origin</span>
+            <span class="tech-tag">openshift/rosa</span>
+
+            <span class="tech-tag">kubevirt</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Work History -->
+  <div class="section">
+    <div class="section-title"><span class="icon">&#128188;</span> Career Timeline</div>
+    <div class="timeline">
+      <div class="timeline-item redhat">
+        <div class="timeline-date">Jul 2021 - Present</div>
+        <div class="timeline-title"><span class="timeline-company">Red Hat</span> &mdash; Principal Software Quality Engineer</div>
+        <div class="timeline-desc">
+          QE team lead for HyperShift (hosted control-plane for OpenShift). Built the entire QE test automation and CI pipeline from scratch. Designed multi-platform CI matrix across AWS, ROSA, Azure, ARO-HCP, Bare Metal, KubeVirt. Led QE integration for multiple OCP component teams. Provided enterprise customer support including on-site technical presentations and debugging.
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Jul 2018 - Jun 2021</div>
+        <div class="timeline-title"><span class="timeline-company">JD.COM</span> &mdash; Senior Software Developer, JD Cloud</div>
+        <div class="timeline-desc">
+          Developed cloud middleware in Go (orchestration, monitoring, alerting). Core developer on JD Cloud container platform. Key delivery engineer for enterprise customers deploying containerized HA platforms.
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Feb 2015 - Jul 2018</div>
+        <div class="timeline-title"><span class="timeline-company">Samsung Electronics</span> &mdash; Senior Software Engineer</div>
+        <div class="timeline-desc">
+          Big Data Lab: container-based monitoring system in Go. Overseas at Suwon HQ, South Korea: telecom scheduling software in C for intelligent base stations.
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Apr 2011 - Jan 2015</div>
+        <div class="timeline-title"><span class="timeline-company">IBM</span> &mdash; Software Developer, z/OS Systems</div>
+        <div class="timeline-desc">
+          z/OS Language Environment runtime library development in Assembly and C. Mainframe SIMD instruction set development and testing.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Education -->
+  <div class="section">
+    <div class="section-title"><span class="icon">&#127891;</span> Education</div>
+    <div class="tech-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div>
+          <div style="font-weight:600;font-size:1.05em;">Beijing University of Posts and Telecommunications</div>
+          <div style="color:var(--text-dim);font-size:0.9em;">Master's Degree &mdash; Circuits and Systems</div>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace;color:var(--text-dim);font-size:0.9em;">2008 - 2011</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Generated from GitHub (<a href="https://github.com/heliubj18" style="color:var(--accent);text-decoration:none;">heliubj18</a>) + local repositories &nbsp;|&nbsp; Auto-analyzed on 2026-04-15
+  </div>
+
+</div>
+</body>
+</html>
